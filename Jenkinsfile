@@ -6,23 +6,17 @@ pipeline {
     stages {
 
 
-       stage('Checkout') {
-    steps {
-        git 'https://github.com/playwright3x/LangGraph.git'
-    }
-}
-
-        }
-
-
         stage('Install Dependencies') {
 
             steps {
 
                 sh '''
+                python3 -m venv venv
+                . venv/bin/activate
 
-                python3 -m pip install -r requirements.txt
+                python -m pip install --upgrade pip
 
+                pip install -r requirements.txt
                 '''
 
             }
@@ -35,9 +29,9 @@ pipeline {
             steps {
 
                 sh '''
+                . venv/bin/activate
 
                 pytest tests/
-
                 '''
 
             }
