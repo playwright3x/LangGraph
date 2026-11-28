@@ -31,7 +31,8 @@ pipeline {
                 sh '''
                 . venv/bin/activate
 
-                pytest tests/
+                export PYTHONPATH="$WORKSPACE"
+                python -m pytest -v tests/
                 '''
 
             }

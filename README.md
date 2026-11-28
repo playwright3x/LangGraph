@@ -71,7 +71,7 @@ streamlit run app.py
 Run the test suite with:
 
 ```bash
-pytest tests/
+python -m pytest -v tests/
 ```
 
 The graph test invokes the classifier, so it requires a valid `GROQ_API_KEY`.
