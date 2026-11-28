@@ -3,6 +3,19 @@ pipeline {
     agent any
 
 
+    environment {
+
+        GROQ_API_KEY = credentials('groq-api-key')
+
+        LANGCHAIN_API_KEY = credentials('langsmith-api-key')
+
+        LANGCHAIN_TRACING_V2 = 'true'
+
+        LANGCHAIN_PROJECT = 'customer-support-bot'
+
+    }
+
+
     stages {
 
 
@@ -11,17 +24,32 @@ pipeline {
             steps {
 
                 sh '''
+
+                echo "Creating Python virtual environment"
+
                 python3 -m venv venv
+
+
+                echo "Activating virtual environment"
+
                 . venv/bin/activate
+
+
+                echo "Upgrading pip"
 
                 python -m pip install --upgrade pip
 
+
+                echo "Installing dependencies"
+
                 pip install -r requirements.txt
+
                 '''
 
             }
 
         }
+
 
 
         stage('Run Tests') {
@@ -29,15 +57,24 @@ pipeline {
             steps {
 
                 sh '''
+
+                echo "Running LangGraph Tests"
+
+
                 . venv/bin/activate
 
-                export PYTHONPATH="$WORKSPACE"
+
+                export PYTHONPATH=$WORKSPACE
+
+
                 python -m pytest -v tests/
+
                 '''
 
             }
 
         }
+
 
 
         stage('Build Status') {
@@ -53,6 +90,7 @@ pipeline {
     }
 
 
+
     post {
 
 
@@ -66,6 +104,13 @@ pipeline {
         failure {
 
             echo "❌ Pipeline Failed"
+
+        }
+
+
+        always {
+
+            echo "Pipeline Execution Completed"
 
         }
 
