@@ -6,13 +6,11 @@ pipeline {
     stages {
 
 
-        stage('Checkout') {
-
-            steps {
-
-                git 'https://github.com/<your-user>/langgraph_customer_bot.git'
-
-            }
+       stage('Checkout') {
+    steps {
+        git 'https://github.com/playwright3x/LangGraph.git'
+    }
+}
 
         }
 
